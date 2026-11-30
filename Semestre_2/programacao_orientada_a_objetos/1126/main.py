@@ -35,11 +35,10 @@ def insertEquipamento(equipamento, quantidade, valor):
 
     print("Equipamento {} cadastrado com sucesso!".format(equipamento))
 
-def lerQuantidade(mensagem, permitir_zero=False """ Caso não especifique um valor diferente, a permição para zeros será presumida como falsa """):
+def lerQuantidade(mensagem, permitir_zero=False):
     while True:
         try:
             quantidade = int(input(mensagem))
-
             if permitir_zero and quantidade < 0:
                 print("A quantidade não pode ser negativa.")
             elif not permitir_zero and quantidade <= 0:
@@ -55,12 +54,10 @@ def lerValor():
     while True:
         try:
             valor = float(input("Valor unitário: ").replace(",", "."))
-
             if valor < 0:
                 print("O valor não pode ser negativo.")
             else:
                 return valor
-
         except ValueError:
             print("Digite um valor numérico válido.")
 
@@ -73,15 +70,12 @@ def cadastrar():
 
         if equipamento.upper() == "FIM":
             break
-
         if not equipamento:
             print("O nome do equipamento não pode ficar vazio.")
             continue
-
         if localizarEquipamento(equipamento):
             print("Esse equipamento já está cadastrado.")
             continue
-
         quantidade = lerQuantidade("Quantidade inicial: ", True)
         valor = lerValor()
 
@@ -193,24 +187,18 @@ def main():
 
         if escolha == "1":
             cadastrar()
-
         elif escolha == "2":
             listar()
             input("'ENTER' para continuar.")
-
         elif escolha == "3":
             emprestar()
-
         elif escolha == "4":
             devolver()
-
         elif escolha == "5":
             excluir()
-
         elif escolha == "6":
             print("Encerrando o sistema.")
             break
-
         else:
             print("Opção inválida. Tente novamente.")
 
