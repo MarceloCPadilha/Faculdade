@@ -24,11 +24,7 @@ def localizarEquipamento(nome):
     return equipamento
 
 def insertEquipamento(equipamento, quantidade, valor):
-    novoItem = Inventario(
-        equipamento=equipamento,
-        quantidade=quantidade,
-        valor=valor
-    )
+    novoItem = Inventario(equipamento=equipamento, quantidade=quantidade, valor=valor)
 
     session.add(novoItem)
     session.commit()
